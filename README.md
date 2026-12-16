@@ -69,6 +69,36 @@ A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050**
 
 ---
 
+## System Architecture & Control Loop
+
+### Hardware & Signal Flow
+```mermaid
+flowchart LR
+    BAT["Battery Pack (+12V / GND)"] -->|Power| L298N["L298N Motor Driver"]
+    BAT -.->|Common GND| UNO["Arduino Uno"]
+    MPU["MPU6050 IMU (0x68)"] -->|"I2C 400 kHz (SDA A4, SCL A5)"| UNO
+    UNO -->|"PWM (D5, D3) + DIR (D11, D10, D9, D6)"| L298N
+    L298N -->|OUT1 / OUT2| MA["Left DC Motor"]
+    L298N -->|OUT3 / OUT4| MB["Right DC Motor"]
+```
+
+### 200 Hz Balancing Control Loop
+```mermaid
+flowchart TD
+    A["Read MPU6050 Raw Accel & Gyro (200 Hz)"] --> B["Complementary Filter (0.995 Gyro + 0.005 Accel)"]
+    B --> C{"|angle| > FALL_ANGLE (50°)?"}
+    C -- Yes --> D["Stop Motors & Reset Integral"]
+    D --> E{"|angle - setpoint| < RESUME_ANGLE (3°)?"}
+    E -- No --> D
+    E -- Yes --> F["Resume Control"]
+    C -- No --> F
+    F --> G["PID Controller (Kp=30.0, Ki=7.0, Kd=0.65) + Anti-Windup"]
+    G --> H["Deadband (> 4.0) & Min PWM (40-255) Mapping"]
+    H --> I["Drive Left & Right Motors via L298N"]
+```
+
+---
+
 ## Software & Setup
 
 > **Dependencies:** Both sketches only use the built-in Arduino `Wire.h` library—no external libraries are required.

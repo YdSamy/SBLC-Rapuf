@@ -16,3 +16,12 @@ Both Arduino sketches are organized into matching sketch folders so they open di
 
 ## Dependencies
 - `Wire.h` (included with the standard Arduino AVR board package).
+
+## Setup & Tuning Workflow
+```mermaid
+flowchart LR
+    S1["1. Upload MPU6050_Calibration.ino"] --> S2["2. Hold Upright & Read Serial (115200)"]
+    S2 --> S3["3. Paste biasX/Y/Z & ax/y/zOff into 0self_balancer.ino"]
+    S3 --> S4["4. Verify MOTOR_DIR, LEFT_DIR, RIGHT_DIR"]
+    S4 --> S5["5. Tune Kp, Ki, Kd & setpoint (DEBUG 1)"]
+```
