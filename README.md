@@ -22,8 +22,10 @@ A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050**
 ├── 3d/                        # 3D-printable chassis files
 │   ├── README.md
 │   └── Balancer.stl
-├── media/                     # Test & demo videos
+├── media/                     # Test & demo videos + README GIF previews
+│   ├── demo-1.gif
 │   ├── demo-1.mp4
+│   ├── demo-2.gif
 │   └── demo-2.mp4
 ├── .gitignore
 └── README.md
@@ -128,5 +130,8 @@ flowchart TD
 
 - **3D Model:** [`3d/Balancer.stl`](3d/Balancer.stl) — see [`3d/README.md`](3d/README.md).
 - **Demo Videos:**
-  - [Demo 1](media/demo-1.mp4)
-  - [Demo 2](media/demo-2.mp4)
+
+| Demo 1 | Demo 2 |
+|---|---|
+| ![Demo 1](media/demo-1.gif) | ![Demo 2](media/demo-2.gif) |
+| [Full Video (MP4)](media/demo-1.mp4) | [Full Video (MP4)](media/demo-2.mp4) |
