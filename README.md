@@ -1,0 +1,100 @@
+# Self-Balancing Robot (Arduino Uno + MPU6050 + L298N)
+
+A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050** 6-axis IMU, and an **L298N** dual H-bridge motor driver. The firmware runs a **200 Hz** control loop using a complementary filter and a PID controller with anti-windup and motor deadband compensation.
+
+---
+
+## Repository Structure
+
+```text
+├── hardware/                  # Wiring schematic, pinouts, and BOM
+│   ├── README.md
+│   ├── wiring-schematic.png
+│   ├── arduino-uno-pinout.png
+│   ├── l298n-pinout.png
+│   └── mpu6050-pinout.jpg
+├── software/                  # Arduino sketches (IDE-ready folders)
+│   ├── README.md
+│   ├── 0self_balancer/
+│   │   └── 0self_balancer.ino
+│   └── MPU6050_Calibration/
+│       └── MPU6050_Calibration.ino
+├── 3d/                        # 3D-printable chassis files
+│   ├── README.md
+│   └── Balancer.stl
+├── media/                     # Test & demo videos
+│   ├── demo-1.mp4
+│   └── demo-2.mp4
+├── .gitignore
+└── README.md
+```
+
+---
+
+## Hardware & Pinout
+
+### Components
+- **Microcontroller:** Arduino Uno (Rev3)
+- **IMU Sensor:** MPU6050 (I²C address `0x68`)
+- **Motor Driver:** L298N Dual H-Bridge
+- **Actuators:** 2× DC Geared Motors
+- **Power:** Battery pack + common ground
+- **Chassis:** Custom 3D-printed frame ([`3d/Balancer.stl`](3d/Balancer.stl))
+
+### Wiring Table
+
+#### MPU6050 → Arduino Uno
+| MPU6050 Pin | Arduino Uno Pin | Notes |
+|---|---|---|
+| `VCC` | `5V` | Power |
+| `GND` | `GND` | Common ground |
+| `SDA` | `A4` | I²C Data |
+| `SCL` | `A5` | I²C Clock (400 kHz) |
+
+#### L298N → Arduino Uno & Power
+| L298N Pin | Connection | Notes |
+|---|---|---|
+| `ENA` | `D5` (PWM) | Motor A speed (**remove jumper**) |
+| `IN1` | `D11` | Motor A direction |
+| `IN2` | `D10` | Motor A direction |
+| `IN3` | `D9` | Motor B direction |
+| `IN4` | `D6` | Motor B direction |
+| `ENB` | `D3` (PWM) | Motor B speed (**remove jumper**) |
+| `+12V` | Battery `+` | Motor power supply |
+| `GND` | Battery `-` **and** Arduino `GND` | Common ground required |
+
+> See [`hardware/README.md`](hardware/README.md) for the full wiring schematic and individual module pinouts.
+
+![Wiring Schematic](hardware/wiring-schematic.png)
+
+---
+
+## Software & Setup
+
+> **Dependencies:** Both sketches only use the built-in Arduino `Wire.h` library—no external libraries are required.
+
+### 1. Calibrate the MPU6050
+1. Open [`software/MPU6050_Calibration/MPU6050_Calibration.ino`](software/MPU6050_Calibration/MPU6050_Calibration.ino) in the Arduino IDE.
+2. Set `GRAVITY_AXIS` (`1` = X, `2` = Y, `3` = Z) and `GRAVITY_SIGN` (`1` or `-1`) to match how the sensor is mounted on your robot.
+3. Upload the sketch, open the **Serial Monitor at `115200` baud**, and hold the robot still in its upright position.
+4. Copy the printed `biasX/Y/Z` and `axOff/ayOff/azOff` values.
+
+### 2. Upload the Balancing Firmware
+1. Open [`software/0self_balancer/0self_balancer.ino`](software/0self_balancer/0self_balancer.ino).
+2. Paste your calibrated offsets into the `CALIBRATION OFFSETS` section.
+3. Adjust settings if needed:
+   - `USE_PITCH` (`1` = pitch around Y-axis, `0` = roll around X-axis)
+   - `MOTOR_DIR`, `LEFT_DIR`, `RIGHT_DIR` (`1` or `-1` to match wheel direction)
+   - `Kp`, `Ki`, `Kd`, and `setpoint` for PID tuning (`DEBUG 1` prints `Angle` and `Out` over Serial at `115200` baud)
+4. Select **Arduino Uno** and upload.
+
+> See [`software/README.md`](software/README.md) for detailed tuning and safety parameters (`FALL_ANGLE`, `RESUME_ANGLE`, `DEADBAND`, `MIN_PWM`).
+
+---
+
+## 3D Model & Demo Media
+
+- **3D Model:** [`3d/Balancer.stl`](3d/Balancer.stl) — see [`3d/README.md`](3d/README.md).
+- **Demo Videos:**
+  - [Demo 1](media/demo-1.mp4)
+  - [Demo 2](media/demo-2.mp4)
