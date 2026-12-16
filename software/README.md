@@ -18,7 +18,7 @@ Both Arduino sketches are organized into matching sketch folders so they open di
 - **IDE:** Arduino IDE
 - **Libraries:** `Wire.h` (included with the standard Arduino AVR board package).
 
-> **Upload Safety:** Always turn **off** the inline switch on the battery `+` cable before plugging in USB and uploading sketches from the Arduino IDE.
+> **Upload Safety:** Always turn **off** the inline switch on the **12V battery cable** before plugging in USB and uploading sketches from the Arduino IDE.
 
 ## Setup & Tuning Workflow
 ```mermaid

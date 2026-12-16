@@ -25,10 +25,10 @@ This folder contains the circuit schematic, module pinouts, and wiring reference
 | `IN3` | `D9` | Motor B direction |
 | `IN4` | `D6` | Motor B direction |
 | `ENB` | `D3` (PWM) | Motor B speed control (**jumper removed**) |
-| `+12V` | Battery `+` (via inline switch) | Motor supply — **switch off during USB uploads** |
+| `+12V` | 12V battery cable (via inline switch) | Motor supply — **switch off during USB uploads** |
 | `GND` | Battery `-` + Arduino `GND` | Common ground |
 
-> **Power & Safety Note:** A small inline power switch is placed on the battery's `+` cable so you can cut motor power when the robot is idle and avoid damaging/frying the Arduino Uno while uploading code over USB.
+> **Power & Safety Note:** A small inline power switch is placed on the **12V battery cable** so you can cut motor power when the robot is idle and avoid damaging/frying the Arduino Uno while uploading code over USB.
 
 ## Module Pinout References
 
