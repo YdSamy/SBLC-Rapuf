@@ -14,8 +14,11 @@ Both Arduino sketches are organized into matching sketch folders so they open di
    - Includes fall protection (`FALL_ANGLE = 50.0°`, `RESUME_ANGLE = 3.0°`) and motor deadband/minimum PWM mapping (`DEADBAND = 4.0`, `MIN_PWM = 40`).
    - Set `#define DEBUG 1` to stream `Angle` and `Out` to Serial Monitor (`115200` baud) while tuning.
 
-## Dependencies
-- `Wire.h` (included with the standard Arduino AVR board package).
+## Toolchain & Dependencies
+- **IDE:** Arduino IDE
+- **Libraries:** `Wire.h` (included with the standard Arduino AVR board package).
+
+> **Upload Safety:** Always turn **off** the inline switch on the battery `+` cable before plugging in USB and uploading sketches from the Arduino IDE.
 
 ## Setup & Tuning Workflow
 ```mermaid

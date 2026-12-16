@@ -1,6 +1,6 @@
 # Self-Balancing Robot (Arduino Uno + MPU6050 + L298N)
 
-A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050** 6-axis IMU, and an **L298N** dual H-bridge motor driver. The firmware runs a **200 Hz** control loop using a complementary filter and a PID controller with anti-windup and motor deadband compensation.
+A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050** 6-axis IMU, and an **L298N** dual H-bridge motor driver, programmed using the **Arduino IDE**. The firmware runs a **200 Hz** control loop using a complementary filter and a PID controller with anti-windup and motor deadband compensation.
 
 ---
 
@@ -38,7 +38,7 @@ A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050**
 - **IMU Sensor:** MPU6050 (I²C address `0x68`)
 - **Motor Driver:** L298N Dual H-Bridge
 - **Actuators:** 2× DC Geared Motors
-- **Power:** Battery pack + common ground
+- **Power:** Battery pack with an inline power switch on the `+` cable + common ground
 - **Chassis:** Custom 3D-printed frame ([`3d/Balancer.stl`](3d/Balancer.stl))
 
 ### Wiring Table
@@ -60,7 +60,7 @@ A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050**
 | `IN3` | `D9` | Motor B direction |
 | `IN4` | `D6` | Motor B direction |
 | `ENB` | `D3` (PWM) | Motor B speed (**remove jumper**) |
-| `+12V` | Battery `+` | Motor power supply |
+| `+12V` | Battery `+` (via inline switch) | Motor power supply — **turn off during USB code uploads** |
 | `GND` | Battery `-` **and** Arduino `GND` | Common ground required |
 
 > See [`hardware/README.md`](hardware/README.md) for the full wiring schematic and individual module pinouts.
@@ -74,7 +74,7 @@ A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050**
 ### Hardware & Signal Flow
 ```mermaid
 flowchart LR
-    BAT["Battery Pack (+12V / GND)"] -->|Power| L298N["L298N Motor Driver"]
+    BAT["Battery Pack (+12V / GND)"] -->|"+12V via Power Switch"| L298N["L298N Motor Driver"]
     BAT -.->|Common GND| UNO["Arduino Uno"]
     MPU["MPU6050 IMU (0x68)"] -->|"I2C 400 kHz (SDA A4, SCL A5)"| UNO
     UNO -->|"PWM (D5, D3) + DIR (D11, D10, D9, D6)"| L298N
@@ -101,7 +101,9 @@ flowchart TD
 
 ## Software & Setup
 
-> **Dependencies:** Both sketches only use the built-in Arduino `Wire.h` library—no external libraries are required.
+> **Toolchain & Dependencies:** Built and uploaded with the **Arduino IDE**. Both sketches only use the built-in Arduino `Wire.h` library—no external libraries are required.
+>
+> **Safety Note:** Turn **off** the inline power switch on the battery `+` cable before connecting the Arduino Uno over USB to upload code. This prevents the motors from running unexpectedly and protects the Uno during code-pushing sessions.
 
 ### 1. Calibrate the MPU6050
 1. Open [`software/MPU6050_Calibration/MPU6050_Calibration.ino`](software/MPU6050_Calibration/MPU6050_Calibration.ino) in the Arduino IDE.
