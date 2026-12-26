@@ -4,7 +4,7 @@ A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050**
 
 ---
 
-## Repository Structure
+## Repo Summary
 
 - **[`hardware/`](hardware/)** — Wiring schematic, pinout tables, and module pinout diagrams ([Jump to section](#hardware--pinout))
   - [`README.md`](hardware/README.md) — Detailed wiring tables, power/safety notes, and module pinout gallery
