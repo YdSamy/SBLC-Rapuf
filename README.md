@@ -6,30 +6,29 @@ A two-wheeled self-balancing robot built with an **Arduino Uno**, an **MPU6050**
 
 ## Repository Structure
 
-```text
-├── hardware/                  # Wiring schematic, pinouts, and BOM
-│   ├── README.md
-│   ├── wiring-schematic.png
-│   ├── arduino-uno-pinout.png
-│   ├── l298n-pinout.png
-│   └── mpu6050-pinout.jpg
-├── software/                  # Arduino sketches (IDE-ready folders)
-│   ├── README.md
-│   ├── 0self_balancer/
-│   │   └── 0self_balancer.ino
-│   └── MPU6050_Calibration/
-│       └── MPU6050_Calibration.ino
-├── 3d/                        # 3D-printable chassis files
-│   ├── README.md
-│   └── Balancer.stl
-├── media/                     # Test & demo videos + README GIF previews
-│   ├── demo-1.gif
-│   ├── demo-1.mp4
-│   ├── demo-2.gif
-│   └── demo-2.mp4
-├── .gitignore
-└── README.md
-```
+- **[`hardware/`](hardware/)** — Wiring schematic, pinout tables, and module pinout diagrams ([Jump to section](#hardware--pinout))
+  - [`README.md`](hardware/README.md) — Detailed wiring tables, power/safety notes, and module pinout gallery
+  - [`wiring-schematic.png`](hardware/wiring-schematic.png) — Full circuit wiring schematic
+  - [`arduino-uno-pinout.png`](hardware/arduino-uno-pinout.png) — Arduino Uno (Rev3) pinout diagram
+  - [`l298n-pinout.png`](hardware/l298n-pinout.png) — L298N dual H-bridge motor driver pinout diagram
+  - [`mpu6050-pinout.jpg`](hardware/mpu6050-pinout.jpg) — MPU6050 6-axis IMU pinout reference
+- **[`software/`](software/)** — Arduino IDE-ready sketches for IMU calibration and balancing control ([Jump to section](#software--setup))
+  - [`README.md`](software/README.md) — Toolchain info, tuning workflow diagram, and upload safety notes
+  - [`0self_balancer/`](software/0self_balancer/) — Main balancing firmware sketch folder
+    - [`0self_balancer.ino`](software/0self_balancer/0self_balancer.ino) — 200 Hz complementary filter & PID controller with anti-windup, fall protection, and motor deadband compensation ([Control Loop](#system-architecture--control-loop) · [Setup](#2-upload-the-balancing-firmware))
+  - [`MPU6050_Calibration/`](software/MPU6050_Calibration/) — IMU offset calibration sketch folder
+    - [`MPU6050_Calibration.ino`](software/MPU6050_Calibration/MPU6050_Calibration.ino) — Computes gyroscope and accelerometer offsets over Serial at `115200` baud ([Setup](#1-calibrate-the-mpu6050))
+- **[`3d/`](3d/)** — 3D-printable mechanical chassis files ([Jump to section](#3d-model--demo-media))
+  - [`README.md`](3d/README.md) — Overview of the included 3D-printable model
+  - [`Balancer.stl`](3d/Balancer.stl) — Printable robot frame/chassis mesh
+- **[`media/`](media/)** — Balancing test videos and README GIF previews ([Jump to section](#3d-model--demo-media))
+  - [`demo-1.gif`](media/demo-1.gif) — Preview GIF for Demo 1
+  - [`demo-1.mp4`](media/demo-1.mp4) — Full video for Demo 1
+  - [`demo-2.gif`](media/demo-2.gif) — Preview GIF for Demo 2
+  - [`demo-2.mp4`](media/demo-2.mp4) — Full video for Demo 2
+- [`.gitignore`](.gitignore) — Excludes Arduino build artifacts, editor configs, and OS-generated files
+- [`LICENSE`](LICENSE) — MIT License
+- [`README.md`](README.md) — Main project documentation, wiring tables, architecture diagrams, and setup instructions
 
 ---
 
